@@ -11,37 +11,39 @@ import "planet/counter/v1/params.proto";
 
 option go_package = "github.com/example/planet/x/counter/types";
 
-// Query defines the gRPC querier service.
+// Query 定义了计数器模块的gRPC查询服务
 service Query {
-  // Parameters queries the parameters of the module.
+  // Parameters 查询模块的参数
   rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
     option (google.api.http).get = "/example/planet/counter/v1/params";
   }
 
-  // Queries a Counter by index.
+  // GetCounter 根据索引查询计数器
   rpc GetCounter(QueryGetCounterRequest) returns (QueryGetCounterResponse) {
     option (google.api.http).get = "/example/planet/counter/v1/counter/{address}";
   }
 }
 
-// QueryParamsRequest is request type for the Query/Params RPC method.
+// QueryParamsRequest 是查询参数的请求类型
 message QueryParamsRequest {}
 
-// QueryParamsResponse is response type for the Query/Params RPC method.
+// QueryParamsResponse 是查询参数的响应类型
 message QueryParamsResponse {
-  // params holds all the parameters of this module.
+  // params 包含该模块的所有参数
   Params params = 1 [
     (gogoproto.nullable) = false,
     (amino.dont_omitempty) = true
   ];
 }
 
-// QueryGetCounterRequest defines the QueryGetCounterRequest message.
+// QueryGetCounterRequest 定义了查询计数器的请求消息
 message QueryGetCounterRequest {
+  // address 是要查询的用户地址（可选）
   string address = 1;
 }
 
-// QueryGetCounterResponse defines the QueryGetCounterResponse message.
+// QueryGetCounterResponse 定义了查询计数器的响应消息
 message QueryGetCounterResponse {
+  // counter 是返回的计数器信息
   Counter counter = 1 [(gogoproto.nullable) = false];
 }

@@ -3,9 +3,15 @@ package planet.counter.v1;
 
 option go_package = "github.com/example/planet/x/counter/types";
 
-// Counter defines the Counter message.
+// Counter 定义了计数器的消息结构
+// 每个用户地址拥有一个独立的计数器
 message Counter {
+  // address 是用户的区块链地址
   string address = 1;
+  
+  // count 是计数值
   int64 count = 2;
+  
+  // creator 是计数器的创建者地址
   string creator = 3;
 }
