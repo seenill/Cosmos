@@ -69,6 +69,8 @@ import (
 	ibcexported "github.com/cosmos/ibc-go/v10/modules/core/exported"
 	_ "github.com/example/planet/x/blog/module"
 	blogmoduletypes "github.com/example/planet/x/blog/types"
+	_ "github.com/example/planet/x/counter/module"
+	countermoduletypes "github.com/example/planet/x/counter/types"
 	_ "github.com/example/planet/x/planet/module"
 	planetmoduletypes "github.com/example/planet/x/planet/types"
 	"google.golang.org/protobuf/types/known/durationpb"
@@ -129,6 +131,7 @@ var (
 						// chain modules
 						planetmoduletypes.ModuleName,
 						blogmoduletypes.ModuleName,
+						countermoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/beginBlockers
 					},
 					EndBlockers: []string{
@@ -139,6 +142,7 @@ var (
 						// chain modules
 						planetmoduletypes.ModuleName,
 						blogmoduletypes.ModuleName,
+						countermoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/endBlockers
 					},
 					// The following is mostly only needed when ModuleName != StoreKey name.
@@ -177,6 +181,7 @@ var (
 						// chain modules
 						planetmoduletypes.ModuleName,
 						blogmoduletypes.ModuleName,
+						countermoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/initGenesis
 					},
 				}),
@@ -280,6 +285,10 @@ var (
 			{
 				Name:   blogmoduletypes.ModuleName,
 				Config: appconfig.WrapAny(&blogmoduletypes.Module{}),
+			},
+			{
+				Name:   countermoduletypes.ModuleName,
+				Config: appconfig.WrapAny(&countermoduletypes.Module{}),
 			},
 			// this line is used by starport scaffolding # stargate/app/moduleConfig
 		},

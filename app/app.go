@@ -47,6 +47,7 @@ import (
 
 	"github.com/example/planet/docs"
 	blogmodulekeeper "github.com/example/planet/x/blog/keeper"
+	countermodulekeeper "github.com/example/planet/x/counter/keeper"
 	planetmodulekeeper "github.com/example/planet/x/planet/keeper"
 )
 
@@ -100,9 +101,10 @@ type App struct {
 	TransferKeeper      ibctransferkeeper.Keeper
 
 	// simulation manager
-	sm           *module.SimulationManager
-	PlanetKeeper planetmodulekeeper.Keeper
-	BlogKeeper   blogmodulekeeper.Keeper
+	sm            *module.SimulationManager
+	PlanetKeeper  planetmodulekeeper.Keeper
+	BlogKeeper    blogmodulekeeper.Keeper
+	CounterKeeper countermodulekeeper.Keeper
 }
 
 func init() {
@@ -177,6 +179,7 @@ func New(
 		&app.ParamsKeeper,
 		&app.PlanetKeeper,
 		&app.BlogKeeper,
+		&app.CounterKeeper,
 	); err != nil {
 		panic(err)
 	}
