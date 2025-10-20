@@ -20,7 +20,7 @@ service Query {
 
   // Queries a Counter by index.
   rpc GetCounter(QueryGetCounterRequest) returns (QueryGetCounterResponse) {
-    option (google.api.http).get = "/example/planet/counter/v1/counter";
+    option (google.api.http).get = "/example/planet/counter/v1/counter/{address}";
   }
 }
 
@@ -37,7 +37,9 @@ message QueryParamsResponse {
 }
 
 // QueryGetCounterRequest defines the QueryGetCounterRequest message.
-message QueryGetCounterRequest {}
+message QueryGetCounterRequest {
+  string address = 1;
+}
 
 // QueryGetCounterResponse defines the QueryGetCounterResponse message.
 message QueryGetCounterResponse {

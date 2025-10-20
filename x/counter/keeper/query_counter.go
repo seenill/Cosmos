@@ -2,9 +2,6 @@ package keeper
 
 import (
 	"context"
-	"errors"
-
-	"cosmossdk.io/collections"
 
 	"github.com/example/planet/x/counter/types"
 	"google.golang.org/grpc/codes"
@@ -16,14 +13,16 @@ func (q queryServer) GetCounter(ctx context.Context, req *types.QueryGetCounterR
 		return nil, status.Error(codes.InvalidArgument, "invalid request")
 	}
 
-	val, err := q.k.Counter.Get(ctx)
+	// 获取计数器
+	counter, err := q.k.Counter.Get(ctx)
 	if err != nil {
-		if errors.Is(err, collections.ErrNotFound) {
-			return nil, status.Error(codes.NotFound, "not found")
-		}
-
-		return nil, status.Error(codes.Internal, "internal error")
+		return nil, status.Error(codes.NotFound, "not found")
 	}
 
-	return &types.QueryGetCounterResponse{Counter: val}, nil
+	// 如果请求指定了地址，则检查是否匹配
+	if req.Address != "" && counter.Address != req.Address {
+		return nil, status.Error(codes.NotFound, "counter not found for this address")
+	}
+
+	return &types.QueryGetCounterResponse{Counter: counter}, nil
 }
