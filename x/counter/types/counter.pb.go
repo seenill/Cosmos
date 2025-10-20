@@ -22,10 +22,14 @@ var _ = math.Inf
 // proto package needs to be updated.
 const _ = proto.GoGoProtoPackageIsVersion3 // please upgrade the proto package
 
-// Counter defines the Counter message.
+// Counter 定义了计数器的消息结构
+// 每个用户地址拥有一个独立的计数器
 type Counter struct {
+	// address 是用户的区块链地址
 	Address string `protobuf:"bytes,1,opt,name=address,proto3" json:"address,omitempty"`
-	Count   int64  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	// count 是计数值
+	Count int64 `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	// creator 是计数器的创建者地址
 	Creator string `protobuf:"bytes,3,opt,name=creator,proto3" json:"creator,omitempty"`
 }
 

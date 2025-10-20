@@ -31,11 +31,11 @@ var _ = math.Inf
 // proto package needs to be updated.
 const _ = proto.GoGoProtoPackageIsVersion3 // please upgrade the proto package
 
-// MsgUpdateParams is the Msg/UpdateParams request type.
+// MsgUpdateParams 是更新模块参数的请求消息
 type MsgUpdateParams struct {
-	// authority is the address that controls the module (defaults to x/gov unless overwritten).
+	// authority 是控制模块的地址（默认为治理模块账户）
 	Authority string `protobuf:"bytes,1,opt,name=authority,proto3" json:"authority,omitempty"`
-	// NOTE: All parameters must be supplied.
+	// params 定义了要更新的模块参数
 	Params Params `protobuf:"bytes,2,opt,name=params,proto3" json:"params"`
 }
 
@@ -86,8 +86,7 @@ func (m *MsgUpdateParams) GetParams() Params {
 	return Params{}
 }
 
-// MsgUpdateParamsResponse defines the response structure for executing a
-// MsgUpdateParams message.
+// MsgUpdateParamsResponse 定义了执行MsgUpdateParams消息的响应结构
 type MsgUpdateParamsResponse struct {
 }
 
@@ -124,11 +123,14 @@ func (m *MsgUpdateParamsResponse) XXX_DiscardUnknown() {
 
 var xxx_messageInfo_MsgUpdateParamsResponse proto.InternalMessageInfo
 
-// MsgCreateCounter defines the MsgCreateCounter message.
+// MsgCreateCounter 定义了创建计数器的消息
 type MsgCreateCounter struct {
+	// creator 是消息创建者的地址
 	Creator string `protobuf:"bytes,1,opt,name=creator,proto3" json:"creator,omitempty"`
+	// address 是计数器关联的地址
 	Address string `protobuf:"bytes,3,opt,name=address,proto3" json:"address,omitempty"`
-	Count   int64  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// count 是初始计数值
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
 }
 
 func (m *MsgCreateCounter) Reset()         { *m = MsgCreateCounter{} }
@@ -185,7 +187,7 @@ func (m *MsgCreateCounter) GetCount() int64 {
 	return 0
 }
 
-// MsgCreateCounterResponse defines the MsgCreateCounterResponse message.
+// MsgCreateCounterResponse 定义了创建计数器的响应消息
 type MsgCreateCounterResponse struct {
 }
 
@@ -222,11 +224,14 @@ func (m *MsgCreateCounterResponse) XXX_DiscardUnknown() {
 
 var xxx_messageInfo_MsgCreateCounterResponse proto.InternalMessageInfo
 
-// MsgUpdateCounter defines the MsgUpdateCounter message.
+// MsgUpdateCounter 定义了更新计数器的消息
 type MsgUpdateCounter struct {
+	// creator 是消息创建者的地址
 	Creator string `protobuf:"bytes,1,opt,name=creator,proto3" json:"creator,omitempty"`
+	// address 是计数器关联的地址
 	Address string `protobuf:"bytes,3,opt,name=address,proto3" json:"address,omitempty"`
-	Count   int64  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// count 是更新后的计数值
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
 }
 
 func (m *MsgUpdateCounter) Reset()         { *m = MsgUpdateCounter{} }
@@ -283,7 +288,7 @@ func (m *MsgUpdateCounter) GetCount() int64 {
 	return 0
 }
 
-// MsgUpdateCounterResponse defines the MsgUpdateCounterResponse message.
+// MsgUpdateCounterResponse 定义了更新计数器的响应消息
 type MsgUpdateCounterResponse struct {
 }
 
@@ -320,8 +325,9 @@ func (m *MsgUpdateCounterResponse) XXX_DiscardUnknown() {
 
 var xxx_messageInfo_MsgUpdateCounterResponse proto.InternalMessageInfo
 
-// MsgDeleteCounter defines the MsgDeleteCounter message.
+// MsgDeleteCounter 定义了删除计数器的消息
 type MsgDeleteCounter struct {
+	// creator 是消息创建者的地址
 	Creator string `protobuf:"bytes,1,opt,name=creator,proto3" json:"creator,omitempty"`
 }
 
@@ -365,7 +371,7 @@ func (m *MsgDeleteCounter) GetCreator() string {
 	return ""
 }
 
-// MsgDeleteCounterResponse defines the MsgDeleteCounterResponse message.
+// MsgDeleteCounterResponse 定义了删除计数器的响应消息
 type MsgDeleteCounterResponse struct {
 }
 
@@ -402,9 +408,11 @@ func (m *MsgDeleteCounterResponse) XXX_DiscardUnknown() {
 
 var xxx_messageInfo_MsgDeleteCounterResponse proto.InternalMessageInfo
 
-// MsgIncrement defines the MsgIncrement message.
+// MsgIncrement 定义了增加计数器的消息
 type MsgIncrement struct {
+	// creator 是消息创建者的地址（必须与目标地址相同）
 	Creator string `protobuf:"bytes,1,opt,name=creator,proto3" json:"creator,omitempty"`
+	// address 是要增加计数的目标地址
 	Address string `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
 }
 
@@ -455,7 +463,7 @@ func (m *MsgIncrement) GetAddress() string {
 	return ""
 }
 
-// MsgIncrementResponse defines the MsgIncrementResponse message.
+// MsgIncrementResponse 定义了增加计数器的响应消息
 type MsgIncrementResponse struct {
 }
 
@@ -492,9 +500,11 @@ func (m *MsgIncrementResponse) XXX_DiscardUnknown() {
 
 var xxx_messageInfo_MsgIncrementResponse proto.InternalMessageInfo
 
-// MsgDecrement defines the MsgDecrement message.
+// MsgDecrement 定义了减少计数器的消息
 type MsgDecrement struct {
+	// creator 是消息创建者的地址（必须与目标地址相同）
 	Creator string `protobuf:"bytes,1,opt,name=creator,proto3" json:"creator,omitempty"`
+	// address 是要减少计数的目标地址
 	Address string `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
 }
 
@@ -545,7 +555,7 @@ func (m *MsgDecrement) GetAddress() string {
 	return ""
 }
 
-// MsgDecrementResponse defines the MsgDecrementResponse message.
+// MsgDecrementResponse 定义了减少计数器的响应消息
 type MsgDecrementResponse struct {
 }
 
@@ -582,11 +592,14 @@ func (m *MsgDecrementResponse) XXX_DiscardUnknown() {
 
 var xxx_messageInfo_MsgDecrementResponse proto.InternalMessageInfo
 
-// MsgAdminDecrement defines the MsgAdminDecrement message.
+// MsgAdminDecrement 定义了管理员减少计数器的消息
 type MsgAdminDecrement struct {
+	// creator 是消息创建者的地址（必须是管理员）
 	Creator string `protobuf:"bytes,1,opt,name=creator,proto3" json:"creator,omitempty"`
-	Admin   string `protobuf:"bytes,2,opt,name=admin,proto3" json:"admin,omitempty"`
-	Target  string `protobuf:"bytes,3,opt,name=target,proto3" json:"target,omitempty"`
+	// admin 是执行操作的管理员地址
+	Admin string `protobuf:"bytes,2,opt,name=admin,proto3" json:"admin,omitempty"`
+	// target 是要减少计数的目标用户地址
+	Target string `protobuf:"bytes,3,opt,name=target,proto3" json:"target,omitempty"`
 }
 
 func (m *MsgAdminDecrement) Reset()         { *m = MsgAdminDecrement{} }
@@ -643,7 +656,7 @@ func (m *MsgAdminDecrement) GetTarget() string {
 	return ""
 }
 
-// MsgAdminDecrementResponse defines the MsgAdminDecrementResponse message.
+// MsgAdminDecrementResponse 定义了管理员减少计数器的响应消息
 type MsgAdminDecrementResponse struct {
 }
 
@@ -680,11 +693,14 @@ func (m *MsgAdminDecrementResponse) XXX_DiscardUnknown() {
 
 var xxx_messageInfo_MsgAdminDecrementResponse proto.InternalMessageInfo
 
-// MsgAdminIncrement defines the MsgAdminIncrement message.
+// MsgAdminIncrement 定义了管理员增加计数器的消息
 type MsgAdminIncrement struct {
+	// creator 是消息创建者的地址（必须是管理员）
 	Creator string `protobuf:"bytes,1,opt,name=creator,proto3" json:"creator,omitempty"`
-	Admin   string `protobuf:"bytes,2,opt,name=admin,proto3" json:"admin,omitempty"`
-	Target  string `protobuf:"bytes,3,opt,name=target,proto3" json:"target,omitempty"`
+	// admin 是执行操作的管理员地址
+	Admin string `protobuf:"bytes,2,opt,name=admin,proto3" json:"admin,omitempty"`
+	// target 是要增加计数的目标用户地址
+	Target string `protobuf:"bytes,3,opt,name=target,proto3" json:"target,omitempty"`
 }
 
 func (m *MsgAdminIncrement) Reset()         { *m = MsgAdminIncrement{} }
@@ -741,7 +757,7 @@ func (m *MsgAdminIncrement) GetTarget() string {
 	return ""
 }
 
-// MsgAdminIncrementResponse defines the MsgAdminIncrementResponse message.
+// MsgAdminIncrementResponse 定义了管理员增加计数器的响应消息
 type MsgAdminIncrementResponse struct {
 }
 
@@ -855,22 +871,21 @@ const _ = grpc.SupportPackageIsVersion4
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
 type MsgClient interface {
-	// UpdateParams defines a (governance) operation for updating the module
-	// parameters. The authority defaults to the x/gov module account.
+	// UpdateParams 定义了更新模块参数的治理操作
 	UpdateParams(ctx context.Context, in *MsgUpdateParams, opts ...grpc.CallOption) (*MsgUpdateParamsResponse, error)
-	// CreateCounter defines the CreateCounter RPC.
+	// CreateCounter 定义了创建计数器的RPC
 	CreateCounter(ctx context.Context, in *MsgCreateCounter, opts ...grpc.CallOption) (*MsgCreateCounterResponse, error)
-	// UpdateCounter defines the UpdateCounter RPC.
+	// UpdateCounter 定义了更新计数器的RPC
 	UpdateCounter(ctx context.Context, in *MsgUpdateCounter, opts ...grpc.CallOption) (*MsgUpdateCounterResponse, error)
-	// DeleteCounter defines the DeleteCounter RPC.
+	// DeleteCounter 定义了删除计数器的RPC
 	DeleteCounter(ctx context.Context, in *MsgDeleteCounter, opts ...grpc.CallOption) (*MsgDeleteCounterResponse, error)
-	// Increment defines the Increment RPC.
+	// Increment 定义了增加计数器的RPC
 	Increment(ctx context.Context, in *MsgIncrement, opts ...grpc.CallOption) (*MsgIncrementResponse, error)
-	// Decrement defines the Decrement RPC.
+	// Decrement 定义了减少计数器的RPC
 	Decrement(ctx context.Context, in *MsgDecrement, opts ...grpc.CallOption) (*MsgDecrementResponse, error)
-	// AdminDecrement defines the AdminDecrement RPC.
+	// AdminDecrement 定义了管理员减少计数器的RPC
 	AdminDecrement(ctx context.Context, in *MsgAdminDecrement, opts ...grpc.CallOption) (*MsgAdminDecrementResponse, error)
-	// AdminIncrement defines the AdminIncrement RPC.
+	// AdminIncrement 定义了管理员增加计数器的RPC
 	AdminIncrement(ctx context.Context, in *MsgAdminIncrement, opts ...grpc.CallOption) (*MsgAdminIncrementResponse, error)
 }
 
@@ -956,22 +971,21 @@ func (c *msgClient) AdminIncrement(ctx context.Context, in *MsgAdminIncrement, o
 
 // MsgServer is the server API for Msg service.
 type MsgServer interface {
-	// UpdateParams defines a (governance) operation for updating the module
-	// parameters. The authority defaults to the x/gov module account.
+	// UpdateParams 定义了更新模块参数的治理操作
 	UpdateParams(context.Context, *MsgUpdateParams) (*MsgUpdateParamsResponse, error)
-	// CreateCounter defines the CreateCounter RPC.
+	// CreateCounter 定义了创建计数器的RPC
 	CreateCounter(context.Context, *MsgCreateCounter) (*MsgCreateCounterResponse, error)
-	// UpdateCounter defines the UpdateCounter RPC.
+	// UpdateCounter 定义了更新计数器的RPC
 	UpdateCounter(context.Context, *MsgUpdateCounter) (*MsgUpdateCounterResponse, error)
-	// DeleteCounter defines the DeleteCounter RPC.
+	// DeleteCounter 定义了删除计数器的RPC
 	DeleteCounter(context.Context, *MsgDeleteCounter) (*MsgDeleteCounterResponse, error)
-	// Increment defines the Increment RPC.
+	// Increment 定义了增加计数器的RPC
 	Increment(context.Context, *MsgIncrement) (*MsgIncrementResponse, error)
-	// Decrement defines the Decrement RPC.
+	// Decrement 定义了减少计数器的RPC
 	Decrement(context.Context, *MsgDecrement) (*MsgDecrementResponse, error)
-	// AdminDecrement defines the AdminDecrement RPC.
+	// AdminDecrement 定义了管理员减少计数器的RPC
 	AdminDecrement(context.Context, *MsgAdminDecrement) (*MsgAdminDecrementResponse, error)
-	// AdminIncrement defines the AdminIncrement RPC.
+	// AdminIncrement 定义了管理员增加计数器的RPC
 	AdminIncrement(context.Context, *MsgAdminIncrement) (*MsgAdminIncrementResponse, error)
 }
 

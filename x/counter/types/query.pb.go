@@ -31,7 +31,7 @@ var _ = math.Inf
 // proto package needs to be updated.
 const _ = proto.GoGoProtoPackageIsVersion3 // please upgrade the proto package
 
-// QueryParamsRequest is request type for the Query/Params RPC method.
+// QueryParamsRequest 是查询参数的请求类型
 type QueryParamsRequest struct {
 }
 
@@ -68,9 +68,9 @@ func (m *QueryParamsRequest) XXX_DiscardUnknown() {
 
 var xxx_messageInfo_QueryParamsRequest proto.InternalMessageInfo
 
-// QueryParamsResponse is response type for the Query/Params RPC method.
+// QueryParamsResponse 是查询参数的响应类型
 type QueryParamsResponse struct {
-	// params holds all the parameters of this module.
+	// params 包含该模块的所有参数
 	Params Params `protobuf:"bytes,1,opt,name=params,proto3" json:"params"`
 }
 
@@ -114,8 +114,9 @@ func (m *QueryParamsResponse) GetParams() Params {
 	return Params{}
 }
 
-// QueryGetCounterRequest defines the QueryGetCounterRequest message.
+// QueryGetCounterRequest 定义了查询计数器的请求消息
 type QueryGetCounterRequest struct {
+	// address 是要查询的用户地址（可选）
 	Address string `protobuf:"bytes,1,opt,name=address,proto3" json:"address,omitempty"`
 }
 
@@ -159,8 +160,9 @@ func (m *QueryGetCounterRequest) GetAddress() string {
 	return ""
 }
 
-// QueryGetCounterResponse defines the QueryGetCounterResponse message.
+// QueryGetCounterResponse 定义了查询计数器的响应消息
 type QueryGetCounterResponse struct {
+	// counter 是返回的计数器信息
 	Counter Counter `protobuf:"bytes,1,opt,name=counter,proto3" json:"counter"`
 }
 
@@ -256,9 +258,9 @@ const _ = grpc.SupportPackageIsVersion4
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
 type QueryClient interface {
-	// Parameters queries the parameters of the module.
+	// Parameters 查询模块的参数
 	Params(ctx context.Context, in *QueryParamsRequest, opts ...grpc.CallOption) (*QueryParamsResponse, error)
-	// Queries a Counter by index.
+	// GetCounter 根据索引查询计数器
 	GetCounter(ctx context.Context, in *QueryGetCounterRequest, opts ...grpc.CallOption) (*QueryGetCounterResponse, error)
 }
 
@@ -290,9 +292,9 @@ func (c *queryClient) GetCounter(ctx context.Context, in *QueryGetCounterRequest
 
 // QueryServer is the server API for Query service.
 type QueryServer interface {
-	// Parameters queries the parameters of the module.
+	// Parameters 查询模块的参数
 	Params(context.Context, *QueryParamsRequest) (*QueryParamsResponse, error)
-	// Queries a Counter by index.
+	// GetCounter 根据索引查询计数器
 	GetCounter(context.Context, *QueryGetCounterRequest) (*QueryGetCounterResponse, error)
 }
 
