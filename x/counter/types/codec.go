@@ -8,6 +8,22 @@ import (
 
 func RegisterInterfaces(registrar codectypes.InterfaceRegistry) {
 	registrar.RegisterImplementations((*sdk.Msg)(nil),
+		&MsgAdminIncrement{},
+	)
+
+	registrar.RegisterImplementations((*sdk.Msg)(nil),
+		&MsgAdminDecrement{},
+	)
+
+	registrar.RegisterImplementations((*sdk.Msg)(nil),
+		&MsgDecrement{},
+	)
+
+	registrar.RegisterImplementations((*sdk.Msg)(nil),
+		&MsgIncrement{},
+	)
+
+	registrar.RegisterImplementations((*sdk.Msg)(nil),
 		&MsgCreateCounter{},
 		&MsgUpdateCounter{},
 		&MsgDeleteCounter{},

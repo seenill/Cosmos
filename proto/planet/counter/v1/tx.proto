@@ -26,6 +26,18 @@ service Msg {
 
   // DeleteCounter defines the DeleteCounter RPC.
   rpc DeleteCounter(MsgDeleteCounter) returns (MsgDeleteCounterResponse);
+
+  // Increment defines the Increment RPC.
+  rpc Increment(MsgIncrement) returns (MsgIncrementResponse);
+
+  // Decrement defines the Decrement RPC.
+  rpc Decrement(MsgDecrement) returns (MsgDecrementResponse);
+
+  // AdminDecrement defines the AdminDecrement RPC.
+  rpc AdminDecrement(MsgAdminDecrement) returns (MsgAdminDecrementResponse);
+
+  // AdminIncrement defines the AdminIncrement RPC.
+  rpc AdminIncrement(MsgAdminIncrement) returns (MsgAdminIncrementResponse);
 }
 
 // MsgUpdateParams is the Msg/UpdateParams request type.
@@ -79,3 +91,45 @@ message MsgDeleteCounter {
 
 // MsgDeleteCounterResponse defines the MsgDeleteCounterResponse message.
 message MsgDeleteCounterResponse {}
+
+// MsgIncrement defines the MsgIncrement message.
+message MsgIncrement {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string address = 2;
+}
+
+// MsgIncrementResponse defines the MsgIncrementResponse message.
+message MsgIncrementResponse {}
+
+// MsgDecrement defines the MsgDecrement message.
+message MsgDecrement {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string address = 2;
+}
+
+// MsgDecrementResponse defines the MsgDecrementResponse message.
+message MsgDecrementResponse {}
+
+// MsgAdminDecrement defines the MsgAdminDecrement message.
+message MsgAdminDecrement {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string admin = 2;
+  string target = 3;
+}
+
+// MsgAdminDecrementResponse defines the MsgAdminDecrementResponse message.
+message MsgAdminDecrementResponse {}
+
+// MsgAdminIncrement defines the MsgAdminIncrement message.
+message MsgAdminIncrement {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string admin = 2;
+  string target = 3;
+}
+
+// MsgAdminIncrementResponse defines the MsgAdminIncrementResponse message.
+message MsgAdminIncrementResponse {}

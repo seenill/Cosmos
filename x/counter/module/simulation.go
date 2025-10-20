@@ -74,6 +74,66 @@ func (am AppModule) WeightedOperations(simState module.SimulationState) []simtyp
 		weightMsgDeleteCounter,
 		countersimulation.SimulateMsgDeleteCounter(am.authKeeper, am.bankKeeper, am.keeper, simState.TxConfig),
 	))
+	const (
+		opWeightMsgIncrement          = "op_weight_msg_counter"
+		defaultWeightMsgIncrement int = 100
+	)
+
+	var weightMsgIncrement int
+	simState.AppParams.GetOrGenerate(opWeightMsgIncrement, &weightMsgIncrement, nil,
+		func(_ *rand.Rand) {
+			weightMsgIncrement = defaultWeightMsgIncrement
+		},
+	)
+	operations = append(operations, simulation.NewWeightedOperation(
+		weightMsgIncrement,
+		countersimulation.SimulateMsgIncrement(am.authKeeper, am.bankKeeper, am.keeper, simState.TxConfig),
+	))
+	const (
+		opWeightMsgDecrement          = "op_weight_msg_counter"
+		defaultWeightMsgDecrement int = 100
+	)
+
+	var weightMsgDecrement int
+	simState.AppParams.GetOrGenerate(opWeightMsgDecrement, &weightMsgDecrement, nil,
+		func(_ *rand.Rand) {
+			weightMsgDecrement = defaultWeightMsgDecrement
+		},
+	)
+	operations = append(operations, simulation.NewWeightedOperation(
+		weightMsgDecrement,
+		countersimulation.SimulateMsgDecrement(am.authKeeper, am.bankKeeper, am.keeper, simState.TxConfig),
+	))
+	const (
+		opWeightMsgAdminDecrement          = "op_weight_msg_counter"
+		defaultWeightMsgAdminDecrement int = 100
+	)
+
+	var weightMsgAdminDecrement int
+	simState.AppParams.GetOrGenerate(opWeightMsgAdminDecrement, &weightMsgAdminDecrement, nil,
+		func(_ *rand.Rand) {
+			weightMsgAdminDecrement = defaultWeightMsgAdminDecrement
+		},
+	)
+	operations = append(operations, simulation.NewWeightedOperation(
+		weightMsgAdminDecrement,
+		countersimulation.SimulateMsgAdminDecrement(am.authKeeper, am.bankKeeper, am.keeper, simState.TxConfig),
+	))
+	const (
+		opWeightMsgAdminIncrement          = "op_weight_msg_counter"
+		defaultWeightMsgAdminIncrement int = 100
+	)
+
+	var weightMsgAdminIncrement int
+	simState.AppParams.GetOrGenerate(opWeightMsgAdminIncrement, &weightMsgAdminIncrement, nil,
+		func(_ *rand.Rand) {
+			weightMsgAdminIncrement = defaultWeightMsgAdminIncrement
+		},
+	)
+	operations = append(operations, simulation.NewWeightedOperation(
+		weightMsgAdminIncrement,
+		countersimulation.SimulateMsgAdminIncrement(am.authKeeper, am.bankKeeper, am.keeper, simState.TxConfig),
+	))
 
 	return operations
 }

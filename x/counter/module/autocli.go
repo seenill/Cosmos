@@ -51,6 +51,30 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 					Use:       "delete-counter",
 					Short:     "Delete counter",
 				},
+				{
+					RpcMethod:      "Increment",
+					Use:            "increment [address]",
+					Short:          "Send a increment tx",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "address"}},
+				},
+				{
+					RpcMethod:      "Decrement",
+					Use:            "decrement [address]",
+					Short:          "Send a decrement tx",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "address"}},
+				},
+				{
+					RpcMethod:      "AdminDecrement",
+					Use:            "admin-decrement [admin] [target]",
+					Short:          "Send a admin-decrement tx",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "admin"}, {ProtoField: "target"}},
+				},
+				{
+					RpcMethod:      "AdminIncrement",
+					Use:            "admin-increment [admin] [target]",
+					Short:          "Send a admin-increment tx",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "admin"}, {ProtoField: "target"}},
+				},
 				// this line is used by ignite scaffolding # autocli/tx
 			},
 		},
