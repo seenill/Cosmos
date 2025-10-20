@@ -46,6 +46,7 @@ import (
 	ibckeeper "github.com/cosmos/ibc-go/v10/modules/core/keeper"
 
 	"github.com/example/planet/docs"
+	blogmodulekeeper "github.com/example/planet/x/blog/keeper"
 	planetmodulekeeper "github.com/example/planet/x/planet/keeper"
 )
 
@@ -101,6 +102,7 @@ type App struct {
 	// simulation manager
 	sm           *module.SimulationManager
 	PlanetKeeper planetmodulekeeper.Keeper
+	BlogKeeper   blogmodulekeeper.Keeper
 }
 
 func init() {
@@ -174,6 +176,7 @@ func New(
 		&app.CircuitBreakerKeeper,
 		&app.ParamsKeeper,
 		&app.PlanetKeeper,
+		&app.BlogKeeper,
 	); err != nil {
 		panic(err)
 	}
