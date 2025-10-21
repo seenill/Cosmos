@@ -7,7 +7,7 @@ option go_package = "github.com/example/planet/x/counter/types";
 // 每个用户地址拥有一个独立的计数器
 message Counter {
   // address 是用户的区块链地址
-  string address = 1;
+  string address =7;
   
   // count 是计数值
   int64 count = 2;

@@ -97,6 +97,38 @@ planetd tx blog update-post "新标题" "新内容" "作者" --from alice
 planetd tx blog delete-post --from alice
 ```
 
+### 计数器模块操作
+
+#### 增加自己的计数器
+```bash
+planetd tx counter increment $(planetd keys show alice -a) --from alice
+```
+
+#### 减少自己的计数器
+```bash
+planetd tx counter decrement $(planetd keys show alice -a) --from alice
+```
+
+#### 管理员增加他人计数器
+```bash
+planetd tx counter admin-increment $(planetd keys show alice -a) $(planetd keys show bob -a) --from alice
+```
+
+#### 管理员减少他人计数器
+```bash
+planetd tx counter admin-decrement $(planetd keys show alice -a) $(planetd keys show bob -a) --from alice
+```
+
+#### 查询计数器
+```bash
+planetd q counter get-counter $(planetd keys show alice -a)
+```
+
+#### 查询模块参数
+```bash
+planetd q counter params
+```
+
 ### 交易参数说明
 
 所有交易命令都支持以下常用参数：
@@ -123,6 +155,16 @@ curl -s http://localhost:1317/cosmos/bank/v1beta1/balances/$(planetd keys show a
 #### 获取区块信息
 ```bash
 curl -s http://localhost:1317/cosmos/base/tendermint/v1beta1/blocks/latest
+```
+
+#### 获取计数器信息
+```bash
+curl -s http://localhost:1317/example/planet/counter/v1/counter/$(planetd keys show alice -a)
+```
+
+#### 获取计数器模块参数
+```bash
+curl -s http://localhost:1317/example/planet/counter/v1/params
 ```
 
 ### 交易接口
@@ -163,6 +205,37 @@ message Post {
 - 只有文章创建者才能更新或删除文章
 - 任何用户都可以查询文章
 - 创建文章需要签名账户
+
+### 计数器模块 (Counter Module)
+
+#### 数据结构
+```protobuf
+message Counter {
+  string address = 1;
+  int64 count = 2;
+  string creator = 3;
+}
+```
+
+#### 支持的操作
+1. **Increment**: 增加自己的计数器
+2. **Decrement**: 减少自己的计数器
+3. **AdminIncrement**: 管理员增加任意用户计数器
+4. **AdminDecrement**: 管理员减少任意用户计数器
+5. **GetCounter**: 查询指定地址的计数器
+6. **Params**: 查询模块参数
+
+#### 权限控制
+- 用户只能操作自己的计数器（Increment/Decrement）
+- 管理员可以操作任意用户的计数器（AdminIncrement/AdminDecrement）
+- 查询操作对所有用户开放
+- 所有操作都需要签名账户
+
+#### 功能特性
+- 每个地址拥有独立的计数器
+- 计数值不能小于0（边界检查）
+- 支持管理员操作其他用户计数器
+- 提供完整的CLI和REST API接口
 
 ### 内置模块
 
