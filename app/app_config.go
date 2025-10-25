@@ -67,8 +67,6 @@ import (
 	icatypes "github.com/cosmos/ibc-go/v10/modules/apps/27-interchain-accounts/types"
 	ibctransfertypes "github.com/cosmos/ibc-go/v10/modules/apps/transfer/types"
 	ibcexported "github.com/cosmos/ibc-go/v10/modules/core/exported"
-	_ "github.com/example/planet/x/blog/module"
-	blogmoduletypes "github.com/example/planet/x/blog/types"
 	_ "github.com/example/planet/x/counter/module"
 	countermoduletypes "github.com/example/planet/x/counter/types"
 	_ "github.com/example/planet/x/planet/module"
@@ -130,7 +128,6 @@ var (
 						ibcexported.ModuleName,
 						// chain modules
 						planetmoduletypes.ModuleName,
-						blogmoduletypes.ModuleName,
 						countermoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/beginBlockers
 					},
@@ -141,7 +138,6 @@ var (
 						group.ModuleName,
 						// chain modules
 						planetmoduletypes.ModuleName,
-						blogmoduletypes.ModuleName,
 						countermoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/endBlockers
 					},
@@ -180,7 +176,6 @@ var (
 						icatypes.ModuleName,
 						// chain modules
 						planetmoduletypes.ModuleName,
-						blogmoduletypes.ModuleName,
 						countermoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/initGenesis
 					},
@@ -281,10 +276,6 @@ var (
 			{
 				Name:   planetmoduletypes.ModuleName,
 				Config: appconfig.WrapAny(&planetmoduletypes.Module{}),
-			},
-			{
-				Name:   blogmoduletypes.ModuleName,
-				Config: appconfig.WrapAny(&blogmoduletypes.Module{}),
 			},
 			{
 				Name:   countermoduletypes.ModuleName,
