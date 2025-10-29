@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package planet.blog.v1;
+
+import "amino/amino.proto";
+import "cosmos/base/query/v1beta1/pagination.proto";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+import "planet/blog/v1/params.proto";
+import "planet/blog/v1/post.proto";
+
+option go_package = "github.com/example/planet/x/blog/types";
+
+// Query defines the gRPC querier service.
+service Query {
+  // Parameters queries the parameters of the module.
+  rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
+    option (google.api.http).get = "/example/planet/blog/v1/params";
+  }
+
+  // Queries a Post by index.
+  rpc GetPost(QueryGetPostRequest) returns (QueryGetPostResponse) {
+    option (google.api.http).get = "/example/planet/blog/v1/post";
+  }
+}
+
+// QueryParamsRequest is request type for the Query/Params RPC method.
+message QueryParamsRequest {}
+
+// QueryParamsResponse is response type for the Query/Params RPC method.
+message QueryParamsResponse {
+  // params holds all the parameters of this module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// QueryGetPostRequest defines the QueryGetPostRequest message.
+message QueryGetPostRequest {}
+
+// QueryGetPostResponse defines the QueryGetPostResponse message.
+message QueryGetPostResponse {
+  Post post = 1 [(gogoproto.nullable) = false];
+}

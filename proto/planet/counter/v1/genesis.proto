@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package planet.counter.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "planet/counter/v1/counter.proto";
+import "planet/counter/v1/params.proto";
+
+option go_package = "github.com/example/planet/x/counter/types";
+
+// GenesisState defines the counter module's genesis state.
+message GenesisState {
+  // params defines all the parameters of the module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+  Counter counter = 2;
+}

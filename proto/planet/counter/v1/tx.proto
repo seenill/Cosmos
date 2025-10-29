@@ -1,0 +1,148 @@
+syntax = "proto3";
+
+package planet.counter.v1;
+
+import "amino/amino.proto";
+import "cosmos/msg/v1/msg.proto";
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+import "planet/counter/v1/params.proto";
+
+option go_package = "github.com/example/planet/x/counter/types";
+
+// Msg 定义了计数器模块的gRPC服务
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  // UpdateParams 定义了更新模块参数的治理操作
+  rpc UpdateParams(MsgUpdateParams) returns (MsgUpdateParamsResponse);
+
+  // CreateCounter 定义了创建计数器的RPC
+  rpc CreateCounter(MsgCreateCounter) returns (MsgCreateCounterResponse);
+
+  // UpdateCounter 定义了更新计数器的RPC
+  rpc UpdateCounter(MsgUpdateCounter) returns (MsgUpdateCounterResponse);
+
+  // DeleteCounter 定义了删除计数器的RPC
+  rpc DeleteCounter(MsgDeleteCounter) returns (MsgDeleteCounterResponse);
+
+  // Increment 定义了增加计数器的RPC
+  rpc Increment(MsgIncrement) returns (MsgIncrementResponse);
+
+  // Decrement 定义了减少计数器的RPC
+  rpc Decrement(MsgDecrement) returns (MsgDecrementResponse);
+
+  // AdminDecrement 定义了管理员减少计数器的RPC
+  rpc AdminDecrement(MsgAdminDecrement) returns (MsgAdminDecrementResponse);
+
+  // AdminIncrement 定义了管理员增加计数器的RPC
+  rpc AdminIncrement(MsgAdminIncrement) returns (MsgAdminIncrementResponse);
+}
+
+// MsgUpdateParams 是更新模块参数的请求消息
+message MsgUpdateParams {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "planet/x/counter/MsgUpdateParams";
+
+  // authority 是控制模块的地址（默认为治理模块账户）
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // params 定义了要更新的模块参数
+  Params params = 2 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// MsgUpdateParamsResponse 定义了执行MsgUpdateParams消息的响应结构
+message MsgUpdateParamsResponse {}
+
+// MsgCreateCounter 定义了创建计数器的消息
+message MsgCreateCounter {
+  option (cosmos.msg.v1.signer) = "creator";
+  // creator 是消息创建者的地址
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // address 是计数器关联的地址
+  string address = 3;
+  // count 是初始计数值
+  int64 count = 4;
+}
+
+// MsgCreateCounterResponse 定义了创建计数器的响应消息
+message MsgCreateCounterResponse {}
+
+// MsgUpdateCounter 定义了更新计数器的消息
+message MsgUpdateCounter {
+  option (cosmos.msg.v1.signer) = "creator";
+  // creator 是消息创建者的地址
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // address 是计数器关联的地址
+  string address = 3;
+  // count 是更新后的计数值
+  int64 count = 4;
+}
+
+// MsgUpdateCounterResponse 定义了更新计数器的响应消息
+message MsgUpdateCounterResponse {}
+
+// MsgDeleteCounter 定义了删除计数器的消息
+message MsgDeleteCounter {
+  option (cosmos.msg.v1.signer) = "creator";
+  // creator 是消息创建者的地址
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+// MsgDeleteCounterResponse 定义了删除计数器的响应消息
+message MsgDeleteCounterResponse {}
+
+// MsgIncrement 定义了增加计数器的消息
+message MsgIncrement {
+  option (cosmos.msg.v1.signer) = "creator";
+  // creator 是消息创建者的地址（必须与目标地址相同）
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // address 是要增加计数的目标地址
+  string address = 2;
+}
+
+// MsgIncrementResponse 定义了增加计数器的响应消息
+message MsgIncrementResponse {}
+
+// MsgDecrement 定义了减少计数器的消息
+message MsgDecrement {
+  option (cosmos.msg.v1.signer) = "creator";
+  // creator 是消息创建者的地址（必须与目标地址相同）
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // address 是要减少计数的目标地址
+  string address = 2;
+}
+
+// MsgDecrementResponse 定义了减少计数器的响应消息
+message MsgDecrementResponse {}
+
+// MsgAdminDecrement 定义了管理员减少计数器的消息
+message MsgAdminDecrement {
+  option (cosmos.msg.v1.signer) = "creator";
+  // creator 是消息创建者的地址（必须是管理员）
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // admin 是执行操作的管理员地址
+  string admin = 2;
+  // target 是要减少计数的目标用户地址
+  string target = 3;
+}
+
+// MsgAdminDecrementResponse 定义了管理员减少计数器的响应消息
+message MsgAdminDecrementResponse {}
+
+// MsgAdminIncrement 定义了管理员增加计数器的消息
+message MsgAdminIncrement {
+  option (cosmos.msg.v1.signer) = "creator";
+  // creator 是消息创建者的地址（必须是管理员）
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // admin 是执行操作的管理员地址
+  string admin = 2;
+  // target 是要增加计数的目标用户地址
+  string target = 3;
+}
+
+// MsgAdminIncrementResponse 定义了管理员增加计数器的响应消息
+message MsgAdminIncrementResponse {}

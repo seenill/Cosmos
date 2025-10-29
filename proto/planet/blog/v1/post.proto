@@ -1,0 +1,12 @@
+syntax = "proto3";
+package planet.blog.v1;
+
+option go_package = "github.com/example/planet/x/blog/types";
+
+// Post defines the Post message.
+message Post {
+  string title = 1;
+  string content = 2;
+  string author = 3;
+  string creator = 4;
+}
