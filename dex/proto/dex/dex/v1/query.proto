@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package dex.dex.v1;
+
+import "amino/amino.proto";
+import "cosmos/base/query/v1beta1/pagination.proto";
+import "dex/dex/v1/order.proto";
+import "dex/dex/v1/params.proto";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+
+option go_package = "dex/x/dex/types";
+
+// Query defines the gRPC querier service.
+service Query {
+  // Parameters queries the parameters of the module.
+  rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
+    option (google.api.http).get = "/dex/dex/v1/params";
+  }
+
+  // ListOrder Queries a list of Order items.
+  rpc GetOrder(QueryGetOrderRequest) returns (QueryGetOrderResponse) {
+    option (google.api.http).get = "/dex/dex/v1/order/{id}";
+  }
+
+  // ListOrder defines the ListOrder RPC.
+  rpc ListOrder(QueryAllOrderRequest) returns (QueryAllOrderResponse) {
+    option (google.api.http).get = "/dex/dex/v1/order";
+  }
+}
+
+// QueryParamsRequest is request type for the Query/Params RPC method.
+message QueryParamsRequest {}
+
+// QueryParamsResponse is response type for the Query/Params RPC method.
+message QueryParamsResponse {
+  // params holds all the parameters of this module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// QueryGetOrderRequest defines the QueryGetOrderRequest message.
+message QueryGetOrderRequest {
+  uint64 id = 1;
+}
+
+// QueryGetOrderResponse defines the QueryGetOrderResponse message.
+message QueryGetOrderResponse {
+  Order order = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryAllOrderRequest defines the QueryAllOrderRequest message.
+message QueryAllOrderRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+// QueryAllOrderResponse defines the QueryAllOrderResponse message.
+message QueryAllOrderResponse {
+  repeated Order order = 1 [(gogoproto.nullable) = false];
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}

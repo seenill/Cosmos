@@ -1,0 +1,116 @@
+syntax = "proto3";
+
+package dex.dex.v1;
+
+import "amino/amino.proto";
+import "cosmos/base/v1beta1/coin.proto";
+import "cosmos/msg/v1/msg.proto";
+import "cosmos_proto/cosmos.proto";
+import "dex/dex/v1/params.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "dex/x/dex/types";
+
+// Msg defines the Msg service.
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  // UpdateParams defines a (governance) operation for updating the module
+  // parameters. The authority defaults to the x/gov module account.
+  rpc UpdateParams(MsgUpdateParams) returns (MsgUpdateParamsResponse);
+
+  // CreateOrder defines the CreateOrder RPC.
+  rpc CreateOrder(MsgCreateOrder) returns (MsgCreateOrderResponse);
+
+  // UpdateOrder defines the UpdateOrder RPC.
+  rpc UpdateOrder(MsgUpdateOrder) returns (MsgUpdateOrderResponse);
+
+  // DeleteOrder defines the DeleteOrder RPC.
+  rpc DeleteOrder(MsgDeleteOrder) returns (MsgDeleteOrderResponse);
+
+  // CancelOrder defines the CancelOrder RPC.
+  rpc CancelOrder(MsgCancelOrder) returns (MsgCancelOrderResponse);
+
+  // ApproveOrder defines the ApproveOrder RPC.
+  rpc ApproveOrder(MsgApproveOrder) returns (MsgApproveOrderResponse);
+}
+
+// MsgUpdateParams is the Msg/UpdateParams request type.
+message MsgUpdateParams {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "dex/x/dex/MsgUpdateParams";
+
+  // authority is the address that controls the module (defaults to x/gov unless overwritten).
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // params defines the module parameters to update.
+
+  // NOTE: All parameters must be supplied.
+  Params params = 2 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// MsgUpdateParamsResponse defines the response structure for executing a
+// MsgUpdateParams message.
+message MsgUpdateParamsResponse {}
+
+// MsgCreateOrder defines the MsgCreateOrder message.
+message MsgCreateOrder {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  cosmos.base.v1beta1.Coin source_token = 2 [(gogoproto.nullable) = false];
+  cosmos.base.v1beta1.Coin dest_token = 3 [(gogoproto.nullable) = false];
+  string state = 4;
+  string buyer = 5;
+}
+
+// MsgCreateOrderResponse defines the MsgCreateOrderResponse message.
+message MsgCreateOrderResponse {
+  uint64 id = 1;
+}
+
+// MsgUpdateOrder defines the MsgUpdateOrder message.
+message MsgUpdateOrder {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  uint64 id = 2;
+  cosmos.base.v1beta1.Coin source_token = 3 [(gogoproto.nullable) = false];
+  cosmos.base.v1beta1.Coin dest_token = 4 [(gogoproto.nullable) = false];
+  string state = 5;
+  string buyer = 6;
+}
+
+// MsgUpdateOrderResponse defines the MsgUpdateOrderResponse message.
+message MsgUpdateOrderResponse {}
+
+// MsgDeleteOrder defines the MsgDeleteOrder message.
+message MsgDeleteOrder {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  uint64 id = 2;
+}
+
+// MsgDeleteOrderResponse defines the MsgDeleteOrderResponse message.
+message MsgDeleteOrderResponse {}
+
+// MsgCancelOrder defines the MsgCancelOrder message.
+message MsgCancelOrder {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  uint64 id = 2;
+}
+
+// MsgCancelOrderResponse defines the MsgCancelOrderResponse message.
+message MsgCancelOrderResponse {}
+
+// MsgApproveOrder defines the MsgApproveOrder message.
+message MsgApproveOrder {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  uint64 id = 2;
+}
+
+// MsgApproveOrderResponse defines the MsgApproveOrderResponse message.
+message MsgApproveOrderResponse {}

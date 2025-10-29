@@ -1,0 +1,27 @@
+version: 1
+validation: sovereign
+default_denom: stake
+accounts: 
+- name: alice
+  coins:
+  - 200000token
+  - 2000000000stake
+- name: bob
+  coins:
+  - 100000token
+  - 1000000000stake
+client:
+  openapi:
+    path: docs/static/openapi.json
+faucet:
+  name: bob
+  coins:
+  - 5token
+  - 100000stake
+validators:
+- name: alice
+  bonded: 100000000stake
+- name: validator1
+  bonded: 200000000stake
+- name: validator2
+  bonded: 100000000stake

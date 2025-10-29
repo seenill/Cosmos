@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package dex.dex.v1;
+
+import "amino/amino.proto";
+import "dex/dex/v1/order.proto";
+import "dex/dex/v1/params.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "dex/x/dex/types";
+
+// GenesisState defines the dex module's genesis state.
+message GenesisState {
+  // params defines all the parameters of the module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+  repeated Order order_list = 2 [(gogoproto.nullable) = false];
+  uint64 order_count = 3;
+}

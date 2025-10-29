@@ -1,0 +1,17 @@
+syntax = "proto3";
+package dex.dex.v1;
+
+import "cosmos/base/v1beta1/coin.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "dex/x/dex/types";
+
+// Order defines the Order message.
+message Order {
+  uint64 id = 1;
+  cosmos.base.v1beta1.Coin source_token = 2 [(gogoproto.nullable) = false];
+  cosmos.base.v1beta1.Coin dest_token = 3 [(gogoproto.nullable) = false];
+  string state = 4;
+  string buyer = 5;
+  string creator = 6;
+}
